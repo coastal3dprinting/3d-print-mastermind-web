@@ -3,7 +3,45 @@
   <head>
     <title>3D Print Mastermind Pro</title>
   </head>
-  <body style="background:black; color:white; display:flex; align-items:center; justify-content:center; height:100vh;">
-    <h1>3D Print Mastermind Pro Web App Coming Soon</h1>
+  <body style="background:black; color:white; font-family:sans-serif; margin:0; padding:40px;">
+
+    <h1>Fix Your 3D Prints Fast</h1>
+
+    <p>Answer a few questions and get instant diagnosis for your failed prints.</p>
+
+    <button onclick="start()" style="padding:12px 20px; font-size:16px; cursor:pointer;">
+      Start Fix Wizard
+    </button>
+
+    <div id="app" style="margin-top:30px;"></div>
+
+    <script>
+      function start() {
+        document.getElementById("app").innerHTML = `
+          <p><b>What problem are you having?</b></p>
+          <button onclick="result('adhesion')">First layer not sticking</button><br/><br/>
+          <button onclick="result('stringing')">Stringing / blobs</button>
+        `;
+      }
+
+      function result(type) {
+        let text = "";
+
+        if (type === "adhesion") {
+          text = "Likely cause: bed not level or too cold.<br/>Try increasing bed temp and cleaning the surface.";
+        }
+
+        if (type === "stringing") {
+          text = "Likely cause: retraction too low or temp too high.<br/>Try increasing retraction and lowering nozzle temp.";
+        }
+
+        document.getElementById("app").innerHTML = `
+          <p>${text}</p>
+          <br/>
+          <a href="#" style="color:cyan;">Get full analysis in the app →</a>
+        `;
+      }
+    </script>
+
   </body>
 </html>
